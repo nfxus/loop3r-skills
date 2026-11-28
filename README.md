@@ -1,3 +1,5 @@
+> **This is `loop3r-skills`, a fork of [mattpocock/skills](https://github.com/mattpocock/skills) for LOOP3R**, a desktop app around Claude Code that walks a project through these skills. The fork changes two skills, each by a `## LOOP3R` section appended to its `SKILL.md`: [`grilling`](./skills/productivity/grilling/SKILL.md) also writes each round to `.loop3r/rounds/<NN>.md`, and [`code-review`](./skills/engineering/code-review/SKILL.md) also writes its report to `.scratch/<feature>/reviews/<ticket>.md`, so LOOP3R reads them from files. No upstream line is rewritten and no skill is renamed, so upstream merges in cleanly from `mattpocock/skills`. Installable versions are tagged from `v0.1.0`. The rest of this README is upstream's, and the MIT license is unchanged.
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>

@@ -87,3 +87,50 @@ A change can pass one axis and fail the other:
 - Code that does exactly what the issue asked but breaks the project's conventions → **Spec pass, Standards fail.**
 
 Reporting them separately stops one axis from masking the other.
+
+## LOOP3R
+
+This section is added by the `loop3r-skills` fork. LOOP3R shows the review in a pane, reading it from a file instead of from your terminal output.
+
+### Write the report to a file
+
+When the spec source from step 2 is a ticket file, `.scratch/<feature>/issues/<ticket>.md`, also write the report to `.scratch/<feature>/reviews/<ticket>.md` (create the folder if it is missing), then print it as in step 5. `<ticket>` is the ticket file's name without `.md`, so `.scratch/dark-mode/issues/02-theme-setting.md` is reviewed in `.scratch/dark-mode/reviews/02-theme-setting.md`. A later review of the same ticket replaces the file. When the spec source is not a ticket file, print the report only, and say that no review file was written.
+
+The file has these parts, in this order:
+
+- A `# Review: <ticket>` heading, then one line naming the fixed point, the number of commits and the ticket file.
+- `## Standards`: the Standards report, as in step 5.
+- `## Spec`: the Spec report, as in step 5. When the Spec sub-agent was skipped, leave this section out.
+- `## Summary`: the one-line summary from step 5, in the form below.
+
+These are the only `##` headings: demote any heading inside a report to `###` or lower.
+
+The summary line is the two axes, Standards first, joined by ` | `:
+
+- `Standards: <n> findings, worst: <the worst finding in a few words>`, with `1 finding` for one and `0 findings` with no `worst` part for none.
+- `Spec: <n> findings, worst: <...>` in the same form, or `Spec: skipped, no spec available` when there was no spec.
+
+Count every finding a report lists, hard violations and judgement calls alike. Keep `|` out of the worst-finding text. Print the same line as the summary in the terminal, so the terminal and the file agree.
+
+### Worked example
+
+A review of ticket `.scratch/dark-mode/issues/02-theme-setting.md`, as written to `.scratch/dark-mode/reviews/02-theme-setting.md`:
+
+```markdown
+# Review: 02-theme-setting
+
+Fixed point: `main` (`3f2a9c1`), 3 commits. Ticket: `.scratch/dark-mode/issues/02-theme-setting.md`.
+
+## Standards
+
+1. **Hard**, `src/theme.rs:41`: `load_theme` unwraps the settings file. `CONTRIBUTING.md` says "No `unwrap` outside tests."
+2. **Judgement call**, possible Primitive Obsession, `src/theme.rs:12`: the theme travels as a `String` (`"dark"`, `"light"`, `"system"`); a small `Theme` enum would name the three values.
+
+## Spec
+
+1. **Looks wrong**: "The first start is always dark." `first_start` follows the system theme instead.
+
+## Summary
+
+Standards: 2 findings, worst: `load_theme` unwraps the settings file | Spec: 1 finding, worst: the first start follows the system theme, not dark
+```
