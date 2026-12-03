@@ -42,3 +42,14 @@ You have access to several files in the repo:
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.
+
+## LOOP3R
+
+This section is added by the `loop3r-skills` fork. LOOP3R's Retro card launches this skill with a Feature's ticket files, `.scratch/<feature>/issues/*.md`, as its arguments.
+
+### One retro file per Feature
+
+When the arguments are ticket files, the retro lives in `.scratch/<feature>/retro.md`. Look for that file before step 2.
+
+- **It exists**: this run is a **second pass**. Read it first, then report only what the earlier passes missed or got wrong, and what became of the fixes they applied. Append the result to the file as a section headed with today's date.
+- **It is missing**: write the candidates there, starting with a sources line that names the Sessions read for each Ticket, then present them as in step 4.
