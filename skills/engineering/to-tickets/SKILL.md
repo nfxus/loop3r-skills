@@ -103,3 +103,44 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 </issue-template>
 
 In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## LOOP3R
+
+This section is added by the `loop3r-skills` fork. Once a ticket's review is written, LOOP3R shows the owner the ticket's **Try it** as a card, and the owner answers Works or Doesn't work.
+
+### Give each ticket a Try it
+
+Every local ticket file gets a `## Try it` section after its acceptance criteria, and before `## Comments` when the file has one. It is the target the work aims at: `/implement` makes it exact once the work is done. In step 4, show each ticket's Try it with its other parts.
+
+The section holds one of two things:
+
+- **Steps**: a numbered list of one to five steps, each one thing to do in the product, with `You should see: <what>` on its own line under it, indented three spaces.
+- **Nothing to try**: one line, `Nothing to try: <why>.`, for a ticket that changes nothing a person can see or do (a refactor, a change to tests only, a build script). LOOP3R shows no card for it.
+
+The rules for the steps:
+
+- Plain words, in the words of the product being built: what is on the screen, what to press, what to type. No code words, terminal commands, file paths, or function or test names. Someone who has never seen the code can follow them.
+- One to five steps. A ticket that needs more is too big, or its Try it covers only the part a person sees.
+- When the new version has to be started before it can be seen, the first step says how, in the product's own terms ("Close the app and open it again", "Press Run").
+- Each "You should see" names what appears, not that it works: "You should see: the list sorted by date, newest first", never "You should see: it works".
+
+No acceptance criterion asks the owner to check something by hand ("the owner checks the live window"): the Try it is that check.
+
+A ticket file's Try it, with steps:
+
+```markdown
+## Try it
+
+1. Close the app and open it again, then open Settings.
+   You should see: a "Theme" choice with Light, Dark and System.
+2. Pick Dark.
+   You should see: the whole window turn dark at once, without a restart.
+```
+
+And with nothing to try:
+
+```markdown
+## Try it
+
+Nothing to try: the settings file is read by one function now, and the app looks and works as before.
+```

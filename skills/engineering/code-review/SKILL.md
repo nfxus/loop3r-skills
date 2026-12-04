@@ -134,3 +134,7 @@ Fixed point: `main` (`3f2a9c1`), 3 commits. Ticket: `.scratch/dark-mode/issues/0
 
 Standards: 2 findings, worst: `load_theme` unwraps the settings file | Spec: 1 finding, worst: the first start follows the system theme, not dark
 ```
+
+### Check the Try it
+
+When the spec source is a ticket file with a `## Try it` section (see `/to-tickets`), add to the Spec sub-agent's brief: "Also check the ticket's Try it section, in the words of someone who has never seen the code: (d) a step with code words, a terminal command, a file path, or a function or test name; more than five steps; or a step with no `You should see` line; (e) a step the diff does not make true: a name it does not put on the screen, or a result it does not produce; (f) a `Nothing to try` whose why does not hold for this diff. Quote the step for each." Each of these is a Spec finding and counts in the summary. A ticket with no Try it section is an older ticket: skip this check and say nothing about it.

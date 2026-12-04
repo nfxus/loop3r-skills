@@ -15,3 +15,27 @@ Run typechecking regularly, single test files regularly, and the full test suite
 Once done, commit your work to the current branch.
 
 Then call the Skill tool with "code-review" to review the work. Commit any fixes on top.
+
+## LOOP3R
+
+This section is added by the `loop3r-skills` fork. A local ticket file has a `## Try it` section (see `/to-tickets`): the steps the owner tries once the review is written, then their answers, one dated line each, `Tried <YYYY-MM-DD>: works.` or `Tried <YYYY-MM-DD>: doesn't work: <the owner's words>.` The last answer line is the ticket's state. Older tickets have no Try it: leave them without one.
+
+### On a fix, read the owner's answers first
+
+When the request says "the owner tried it: doesn't work", or the ticket's last answer line is a "doesn't work", this is a fix. Read the answer lines before anything else: the fix is done when the step the owner saw fail now shows what its "You should see" says.
+
+### Make the Try it exact
+
+Before the commit in "Once done", rewrite the Try it's steps with the real names, as the product now shows them: button labels, menu items, messages. The rules stay those of `/to-tickets`: plain words, one to five steps, a first step for getting the new version running when it needs one. When the work turned out to change nothing a person can see, write `Nothing to try: <why>.` in place of the steps. Leave every answer line as it is, in order, at the end of the section.
+
+### Walk the steps where you can
+
+Where you have a way to run the product and see it (a hidden copy of the window, a screenshot, the page in a browser), walk the steps yourself before the commit. A step that does not show what it should is a bug to fix now, not a line to write.
+
+Then put one line under the steps, before any answer line, saying which steps you walked, how, and how it went:
+
+```markdown
+Claude tried steps 1 to 3 in a hidden copy of the window: they worked.
+```
+
+Name only the steps you walked. Where you have no way to try them, leave the line out. A later run replaces the earlier `Claude tried` line.
