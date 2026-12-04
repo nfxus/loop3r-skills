@@ -24,6 +24,8 @@ This section is added by the `loop3r-skills` fork. A local ticket file has a `##
 
 When the request says "the owner tried it: doesn't work", or the ticket's last answer line is a "doesn't work", this is a fix. Read the answer lines before anything else: the fix is done when the step the owner saw fail now shows what its "You should see" says.
 
+When the owner's words say the Doesn't work was only a check ("just checking", "only a check"), there is nothing to fix: set the ticket's `Status:` back to done, change nothing else, commit the ticket file, and end the turn. A fix that changes only a ticket's `Status:` still commits that file.
+
 ### Make the Try it exact
 
 Before the commit in "Once done", rewrite the Try it's steps with the real names, as the product now shows them: button labels, menu items, messages. The rules for the steps stay those of `/to-tickets`. When the work turned out to change nothing a person can see, write `Nothing to try: <why>.` in place of the steps. Leave every answer line as it is, in order, at the end of the section.

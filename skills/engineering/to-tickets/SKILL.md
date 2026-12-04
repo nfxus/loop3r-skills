@@ -125,6 +125,8 @@ The rules for the steps:
 - One to five steps. A ticket that needs more is too big, or its Try it covers only the part a person sees.
 - When the new version has to be started before it can be seen, the first step says how, in the product's own terms ("Close the app and open it again", "Press Run").
 - Each "You should see" names what appears, not that it works: "You should see: the list sorted by date, newest first", never "You should see: it works".
+- A step that sends a ticket back, starts a Session or writes to a ticket is tried in a throwaway project made for it (the project's fixture for it, when it has one), and the step says so. The Feature's own tickets stay as they are.
+- A step that needs something under way first, such as Claude working, begins with what the owner should see before acting: "Wait until the window shows Claude working, then ...".
 
 The Try it is the owner's check: the acceptance criteria hold what the work itself must pass (tests, the gate), and none of them asks the owner to look at something by hand, such as "the owner checks the live window".
 
