@@ -117,6 +117,8 @@ The section holds one of two things:
 - **Steps**: a numbered list of one to five steps, each one thing to do in the product, with `You should see: <what>` on its own line under it, indented three spaces.
 - **Nothing to try**: one line, `Nothing to try: <why>.`, for a ticket that changes nothing a person can see or do (a refactor, a change to tests only, a build script). LOOP3R shows no card for it.
 
+Others add to the section later, each part after a blank line: `/implement` puts one `Claude tried` line under the steps when it walked them, and LOOP3R adds the owner's answers at the end, one dated line each, `Tried <YYYY-MM-DD>: works.` or `Tried <YYYY-MM-DD>: doesn't work: <the owner's words>.` The last answer line is the ticket's state. Write neither when drafting.
+
 The rules for the steps:
 
 - Plain words, in the words of the product being built: what is on the screen, what to press, what to type. No code words, terminal commands, file paths, or function or test names. Someone who has never seen the code can follow them.
@@ -124,7 +126,7 @@ The rules for the steps:
 - When the new version has to be started before it can be seen, the first step says how, in the product's own terms ("Close the app and open it again", "Press Run").
 - Each "You should see" names what appears, not that it works: "You should see: the list sorted by date, newest first", never "You should see: it works".
 
-No acceptance criterion asks the owner to check something by hand ("the owner checks the live window"): the Try it is that check.
+The Try it is the owner's check: the acceptance criteria hold what the work itself must pass (tests, the gate), and none of them asks the owner to look at something by hand, such as "the owner checks the live window".
 
 A ticket file's Try it, with steps:
 

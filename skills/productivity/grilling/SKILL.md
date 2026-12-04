@@ -39,7 +39,7 @@ Write every round to `.loop3r/rounds/<NN>.md` at the project root, in place of p
 
 The file is a `# Round <n>` heading, then the round in the "Questions for the owner" format of LOOP3R's mockups:
 
-- `<b>Questions for the owner</b>` on its own line, then one `<ol>` with one `<li>` per question, in the order you printed them, so item 1 is Q1.
+- `<b>Questions for the owner</b>` on its own line, then one `<ol>` with one `<li>` per question, in the round's order, so item 1 is Q1.
 - Each `<li>` starts with the title in `<b>...</b>`, then your recommended answer in `<span class="sug">Suggestion: ...</span>`, then the body. Every question has all three, or LOOP3R cannot show the round as cards.
 - Everything else is plain text on one line per question: no other tags, no blank lines inside a `<li>`, multiple choices written inline as (a), (b), (c). Write `&`, `<` and `>` in your text as `&amp;`, `&lt;` and `&gt;`.
 
