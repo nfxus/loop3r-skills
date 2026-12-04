@@ -35,7 +35,7 @@ This section is added by the `loop3r-skills` fork. LOOP3R shows each round as ca
 
 ### Write each round to a file
 
-Write every round to `.loop3r/rounds/<NN>.md` at the project root, then print it as above. `<NN>` is the round's number in this project, two digits, starting at `01`: one more than the highest number already in `.loop3r/rounds/` (create the folder if it is missing). Rounds keep counting across grilling sessions; a new session never starts again at `01` or writes over an earlier round's file.
+Write every round to `.loop3r/rounds/<NN>.md` at the project root, in place of printing it: LOOP3R shows the file as cards, so a round printed too shows twice. In the terminal write only one line, `Round <n> is ready: <count> questions, in .loop3r/rounds/<NN>.md.`, with at most a sentence before it on facts you found that the questions rest on. `<NN>` is the round's number in this project, two digits, starting at `01`: one more than the highest number already in `.loop3r/rounds/` (create the folder if it is missing). Rounds keep counting across grilling sessions; a new session never starts again at `01` or writes over an earlier round's file.
 
 The file is a `# Round <n>` heading, then the round in the "Questions for the owner" format of LOOP3R's mockups:
 
